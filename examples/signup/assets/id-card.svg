@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1712 1080">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff3ef"/><stop offset="1" stop-color="#eef7f5"/></linearGradient></defs>
+  <rect width="1712" height="1080" rx="56" fill="url(#g)"/>
+  <rect width="1712" height="150" rx="56" fill="#0f766e"/><rect y="90" width="1712" height="60" fill="#0f766e"/>
+  <text x="70" y="98" font-family="Arial" font-weight="700" font-size="62" fill="#fff">IDENTITY CARD</text>
+  <text x="1300" y="98" font-family="Arial" font-weight="700" font-size="52" fill="#99f6e4">SAMPLE</text>
+  <rect x="70" y="220" width="460" height="590" rx="18" fill="#c9d8e6"/>
+  <svg x="70" y="220" width="460" height="590" viewBox="212 100 600 770" preserveAspectRatio="xMidYMid slice">
+  <rect width="1024" height="1024" fill="#c9d8e6"/>
+  <rect y="640" width="1024" height="384" fill="#b5c7d8"/>
+  <path d="M200 1024c20-190 150-300 312-300s292 110 312 300z" fill="#2f5d7c"/>
+  <path d="M430 700h164v90c-20 30-50 44-82 44s-62-14-82-44z" fill="#d9a27c"/>
+  <ellipse cx="512" cy="470" rx="205" ry="250" fill="#e8b58f"/>
+  <path d="M300 450c-10-190 110-290 220-290 130 0 230 90 215 300-30-90-80-140-140-160-70 40-180 60-295 150z" fill="#3b2a20"/>
+  <ellipse cx="300" cy="490" rx="28" ry="50" fill="#dca37f"/>
+  <ellipse cx="724" cy="490" rx="28" ry="50" fill="#dca37f"/>
+  <ellipse cx="435" cy="470" rx="22" ry="16" fill="#2b2b2b"/>
+  <ellipse cx="590" cy="470" rx="22" ry="16" fill="#2b2b2b"/>
+  <path d="M395 425q40-25 80 0M550 425q40-25 80 0" stroke="#3b2a20" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M512 480q-12 70 5 90" stroke="#c48a66" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M440 610q72 50 144 0" stroke="#a8553f" stroke-width="14" fill="none" stroke-linecap="round"/>
+</svg>
+  <g font-family="Arial" fill="#0f172a">
+    <text x="620" y="250" font-size="30" fill="#475569">Surname</text><text x="620" y="310" font-size="64" font-weight="700">EXAMPLE</text>
+    <text x="620" y="380" font-size="30" fill="#475569">Given name</text><text x="620" y="440" font-size="64" font-weight="700">ANA</text>
+    <text x="620" y="510" font-size="30" fill="#475569">Date of birth</text><text x="620" y="560" font-size="46" font-weight="700">12 JUN 1990</text>
+    <text x="1120" y="510" font-size="30" fill="#475569">Expires</text><text x="1120" y="560" font-size="46" font-weight="700">03 MAR 2035</text>
+    <text x="620" y="630" font-size="30" fill="#475569">Nationality</text><text x="620" y="680" font-size="46" font-weight="700">UTOPIA</text>
+    <text x="70" y="900" font-size="34" fill="#475569">Document number</text><text x="70" y="990" font-size="90" font-weight="700">X 0000 1234</text>
+  </g>
+  <text x="520" y="760" font-family="Arial" font-weight="700" font-size="200" fill="#dc2626" opacity=".22" transform="rotate(-14 856 540)">SAMPLE</text>
+</svg>

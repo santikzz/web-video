@@ -1,0 +1,12 @@
+node_modules/
+.web-video/
+videos/
+remotion/public/jobs/
+remotion/out/
+*.log
+
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.pyc

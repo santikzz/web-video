@@ -1,0 +1,21 @@
+{
+  "name": "web-video-remotion",
+  "private": true,
+  "type": "module",
+  "description": "Remotion compositions used by `web-video compose`.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

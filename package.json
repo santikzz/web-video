@@ -1,0 +1,39 @@
+{
+  "name": "web-video",
+  "version": "0.1.0",
+  "description": "Record scripted, narrated demo and tutorial videos of any web app with Playwright, then compose them with Remotion.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santikzz/web-video-skill.git"
+  },
+  "homepage": "https://github.com/santikzz/web-video-skill#readme",
+  "bin": {
+    "web-video": "bin/web-video.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "remotion/src",
+    "remotion/package.json",
+    "remotion/tsconfig.json",
+    "skills",
+    ".claude-plugin",
+    "examples",
+    "install.sh"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check bin/web-video.mjs && node -e \"import('./src/index.mjs')\"",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "^1.58.0"
+  }
+}

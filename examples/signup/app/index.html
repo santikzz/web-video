@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Northwind Bank</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; }
+  header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid #e2e8f0; font-weight: 800; font-size: 18px; }
+  header .logo { width: 28px; height: 28px; border-radius: 8px; background: #0f766e; }
+  header .step { margin-left: auto; font-weight: 500; font-size: 14px; color: #64748b; }
+  main { padding: 28px 20px 120px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+  p.lead { color: #475569; font-size: 17px; margin: 0 0 24px; line-height: 1.45; }
+  label { display: block; font-weight: 600; font-size: 15px; margin: 18px 0 8px; }
+  input { width: 100%; height: 52px; border: 1.5px solid #94a3b8; border-radius: 12px; padding: 0 14px; font-size: 17px; }
+  input:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px #ccfbf1; }
+  .code { display: flex; gap: 8px; }
+  .code input { text-align: center; font-size: 24px; font-weight: 700; padding: 0; }
+  .options { display: grid; gap: 10px; }
+  .option { display: flex; gap: 12px; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; font-size: 16px; cursor: pointer; }
+  .option[aria-checked="true"] { border-color: #0f766e; background: #f0fdfa; font-weight: 600; }
+  .option .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #94a3b8; flex: none; }
+  .option[aria-checked="true"] .dot { border: 6px solid #0f766e; }
+  .actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px 20px 24px; background: #fff; border-top: 1px solid #e2e8f0; }
+  button.primary { width: 100%; height: 54px; border: 0; border-radius: 14px; background: #0f766e; color: #fff; font-size: 17px; font-weight: 700; }
+  button.primary:disabled { background: #cbd5e1; color: #64748b; }
+  .camera { position: relative; border-radius: 16px; overflow: hidden; background: #111; aspect-ratio: 4 / 3; }
+  .camera video { width: 100%; height: 100%; object-fit: cover; }
+  .camera .guide { position: absolute; inset: 14% 8%; border: 3px dashed #fff; border-radius: 14px; }
+  .shot { width: 100%; border-radius: 16px; display: block; }
+  canvas.sign { width: 100%; height: 180px; border: 1.5px dashed #94a3b8; border-radius: 14px; touch-action: none; }
+  .done { text-align: center; padding-top: 40px; }
+  .done .check { width: 84px; height: 84px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 44px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><span class="logo"></span>Northwind Bank<span class="step" id="step"></span></header>
+<main id="view"></main>
+<div class="actions"><button class="primary" id="next">Continue</button></div>
+<script>
+  const state = { step: 0, email: "", plan: "", photo: "", selfie: false, signed: false };
+  const view = document.getElementById("view");
+  const next = document.getElementById("next");
+  const api = (path, body) => fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) }).then((r) => r.json());
+
+  const screens = [
+    () => {
+      view.innerHTML = `<h1>Open your account</h1><p class="lead">It takes about three minutes. Have your ID card at hand.</p>
+        <label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="off" />`;
+      const email = document.getElementById("email");
+      next.textContent = "Continue";
+      next.disabled = true;
+      email.oninput = () => (next.disabled = !/^\S+@\S+\.\S+$/.test(email.value));
+      next.onclick = async () => {
+        state.email = email.value;
+        await api("/api/start", { email: state.email });
+        go(1);
+      };
+    },
+    () => {
+      view.innerHTML = `<h1>Check your email</h1><p class="lead">We sent a 6-digit code to <b>${state.email}</b>.</p>
+        <div class="code">${Array.from({ length: 6 }, (_, i) => `<input aria-label="Digit ${i + 1}" maxlength="1" inputmode="numeric" />`).join("")}</div>`;
+      const boxes = [...view.querySelectorAll(".code input")];
+      next.textContent = "Verify";
+      next.disabled = true;
+      boxes.forEach((box, i) =>
+        (box.oninput = () => {
+          if (box.value && boxes[i + 1]) boxes[i + 1].focus();
+          next.disabled = boxes.some((b) => !b.value);
+        })
+      );
+      next.onclick = async () => {
+        const res = await api("/api/verify", { code: boxes.map((b) => b.value).join("") });
+        if (res.ok) go(2);
+      };
+    },
+    () => {
+      view.innerHTML = `<h1>Choose your plan</h1><p class="lead">You can change it later.</p>
+        <div class="options" role="radiogroup">${["Basic · free", "Plus · $4 a month", "Premium · $9 a month"]
+          .map((p) => `<div class="option" role="radio" aria-checked="false" tabindex="0"><span class="dot"></span>${p}</div>`)
+          .join("")}</div>`;
+      next.textContent = "Continue";
+      next.disabled = true;
+      view.querySelectorAll(".option").forEach((o) =>
+        (o.onclick = () => {
+          view.querySelectorAll(".option").forEach((x) => x.setAttribute("aria-checked", "false"));
+          o.setAttribute("aria-checked", "true");
+          state.plan = o.textContent;
+          next.disabled = false;
+        })
+      );
+      next.onclick = () => go(3);
+    },
+    async () => {
+      view.innerHTML = `<h1>Photo of your ID</h1><p class="lead">Place the front of your ID card inside the frame.</p>
+        <div class="camera"><video autoplay playsinline muted></video><div class="guide"></div></div>`;
+      next.textContent = "Take photo";
+      next.disabled = false;
+      const video = view.querySelector("video");
+      video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      next.onclick = () => {
+        const c = document.createElement("canvas");
+        c.width = video.videoWidth;
+        c.height = video.videoHeight;
+        c.getContext("2d").drawImage(video, 0, 0);
+        state.photo = c.toDataURL("image/jpeg");
+        video.srcObject.getTracks().forEach((t) => t.stop());
+        view.innerHTML = `<h1>Looks good?</h1><p class="lead">Check that all the text is easy to read.</p><img class="shot" src="${state.photo}" alt="ID photo" />`;
+        next.textContent = "Use this photo";
+        next.onclick = () => go(4);
+      };
+    },
+    () => {
+      view.innerHTML = `<h1>Face check</h1><p class="lead">We compare your face with the photo on your ID. Find good light and look at the camera.</p>`;
+      next.textContent = "Start face check";
+      next.disabled = false;
+      next.onclick = async () => {
+        await api("/api/face", {});
+        state.selfie = true;
+        go(5);
+      };
+    },
+    () => {
+      view.innerHTML = `<h1>Sign your application</h1><p class="lead">Draw your signature with your finger.</p><canvas class="sign"></canvas>`;
+      const canvas = view.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const fit = () => {
+        canvas.width = canvas.clientWidth * 2;
+        canvas.height = canvas.clientHeight * 2;
+        ctx.scale(2, 2);
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#0f172a";
+      };
+      fit();
+      let drawing = false;
+      const at = (e) => [e.offsetX, e.offsetY];
+      canvas.onpointerdown = (e) => {
+        drawing = true;
+        ctx.beginPath();
+        ctx.moveTo(...at(e));
+      };
+      canvas.onpointermove = (e) => {
+        if (!drawing) return;
+        ctx.lineTo(...at(e));
+        ctx.stroke();
+        next.disabled = false;
+      };
+      canvas.onpointerup = () => (drawing = false);
+      next.textContent = "Submit application";
+      next.disabled = true;
+      next.onclick = async () => {
+        await api("/api/submit", { plan: state.plan });
+        go(6);
+      };
+    },
+    () => {
+      view.innerHTML = `<div class="done"><div class="check">✓</div><h1>You are all set</h1><p class="lead">We are reviewing your application. You get an email within 24 hours.</p></div>`;
+      document.querySelector(".actions").hidden = true;
+    },
+  ];
+
+  function go(i) {
+    state.step = i;
+    document.getElementById("step").textContent = i < 6 ? `Step ${i + 1} of 6` : "";
+    window.scrollTo(0, 0);
+    screens[i]();
+  }
+  go(0);
+</script>
+</body>
+</html>

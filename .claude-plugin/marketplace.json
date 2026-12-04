@@ -1,0 +1,11 @@
+{
+  "name": "web-video",
+  "owner": { "name": "web-video contributors" },
+  "plugins": [
+    {
+      "name": "web-video",
+      "source": "./",
+      "description": "Record scripted, narrated demo and tutorial videos of web apps with Playwright and compose them with Remotion."
+    }
+  ]
+}

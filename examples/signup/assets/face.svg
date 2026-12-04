@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#c9d8e6"/>
+  <rect y="640" width="1024" height="384" fill="#b5c7d8"/>
+  <path d="M200 1024c20-190 150-300 312-300s292 110 312 300z" fill="#2f5d7c"/>
+  <path d="M430 700h164v90c-20 30-50 44-82 44s-62-14-82-44z" fill="#d9a27c"/>
+  <ellipse cx="512" cy="470" rx="205" ry="250" fill="#e8b58f"/>
+  <path d="M300 450c-10-190 110-290 220-290 130 0 230 90 215 300-30-90-80-140-140-160-70 40-180 60-295 150z" fill="#3b2a20"/>
+  <ellipse cx="300" cy="490" rx="28" ry="50" fill="#dca37f"/>
+  <ellipse cx="724" cy="490" rx="28" ry="50" fill="#dca37f"/>
+  <ellipse cx="435" cy="470" rx="22" ry="16" fill="#2b2b2b"/>
+  <ellipse cx="590" cy="470" rx="22" ry="16" fill="#2b2b2b"/>
+  <path d="M395 425q40-25 80 0M550 425q40-25 80 0" stroke="#3b2a20" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M512 480q-12 70 5 90" stroke="#c48a66" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M440 610q72 50 144 0" stroke="#a8553f" stroke-width="14" fill="none" stroke-linecap="round"/>
+</svg>

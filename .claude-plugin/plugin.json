@@ -1,0 +1,6 @@
+{
+  "name": "web-video",
+  "version": "0.1.0",
+  "description": "Record scripted, narrated demo and tutorial videos of web apps with Playwright and compose them with Remotion.",
+  "license": "MIT"
+}
