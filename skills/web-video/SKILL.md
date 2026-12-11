@@ -7,7 +7,7 @@ description: Record scripted demo, tutorial and walkthrough videos of any web ap
 
 Turn a user flow into a finished video: a Playwright flow records the app, a timeline records every
 scene and tap, and Remotion composes the final video. The CLI is `web-video`. If the command is missing, clone
-`https://github.com/santikzz/web-video-skill` and run `./install.sh` (needs node and ffmpeg).
+`https://github.com/santikzz/web-video` and run `./install.sh` (needs node and ffmpeg).
 
 Read `references/flow-api.md` before writing a flow. Read the other references when the task needs them.
 
