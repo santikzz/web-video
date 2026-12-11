@@ -28,8 +28,8 @@ Requirements: Node.js 20+ and ffmpeg. On macOS: `brew install node ffmpeg uv` (`
 natural voice).
 
 ```bash
-git clone https://github.com/santikzz/web-video-skill.git
-cd web-video-skill
+git clone https://github.com/santikzz/web-video.git
+cd web-video
 ./install.sh
 ```
 

@@ -6,9 +6,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/santikzz/web-video-skill.git"
+    "url": "git+https://github.com/santikzz/web-video.git"
   },
-  "homepage": "https://github.com/santikzz/web-video-skill#readme",
+  "homepage": "https://github.com/santikzz/web-video#readme",
   "bin": {
     "web-video": "bin/web-video.mjs"
   },
